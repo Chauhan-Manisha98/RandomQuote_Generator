@@ -21,15 +21,30 @@ const quotes = [
   "Doubt kills more dreams than failure ever will."
 ];
 
+//-------------BUTTON
 
-
-const buttons = document.querySelector('button');
-buttons.addEventListener('click', (event)=>{
-const quote = document.getElementById("quotes");
+// const buttons = document.querySelector('button');
+// buttons.addEventListener('click', (event)=>{
+// const quote = document.getElementById("quotes");
     
-console.log(event.target);
-const index = Math.floor(Math.random()*quotes.length);
-quote.innerHTML = quotes[index];
+// console.log(event.target);
+// const index = Math.floor(Math.random()*quotes.length);
+// quote.innerHTML = quotes[index];
 
-})
+// })
+
+//setInterval
+
+const quote = document.getElementById("quotes");
+
+function generateQuote(){
+  const index = Math.floor(Math.random() * quotes.length);
+  quote.innerHTML = quotes[index];
+}
+
+//show the first quote immediately
+generateQuote()
+
+//auto change every 2 minutes
+setInterval(generateQuote, 1000);
 
